@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Practice SQL Assistant</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 0;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            color: var(--dark);
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+        
+        .connection-status {
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .status-connected { 
+            background: #d1fae5; 
+            color: #065f46;
+            border-left: 4px solid var(--success);
+        }
+        
+        .status-disconnected { 
+            background: #fee2e2; 
+            color: #b91c1c;
+            border-left: 4px solid var(--danger);
+        }
+        
+        .status-connecting { 
+            background: #fef3c7; 
+            color: #92400e;
+            border-left: 4px solid var(--warning);
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            transition: border 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 0.75rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary { 
+            background: var(--primary); 
+            color: white; 
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-secondary { 
+            background: var(--secondary); 
+            color: white; 
+        }
+        
+        .btn-secondary:hover {
+            background: #0d9488;
+        }
+        
+        .btn-danger { 
+            background: var(--danger); 
+            color: white; 
+        }
+        
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+        
+        button:disabled { 
+            opacity: 0.7; 
+            cursor: not-allowed;
+            background: var(--gray-light);
+            color: var(--gray);
+        }
+        
+        .spinner { 
+            display: inline-block; 
+            width: 1rem; 
+            height: 1rem; 
+            border: 2px solid rgba(255,255,255,0.3); 
+            border-top: 2px solid white; 
+            border-radius: 50%; 
+            animation: spin 1s linear infinite; 
+        }
+        
+        @keyframes spin { 
+            to { transform: rotate(360deg); } 
+        }
+        
+        .result-section, .history-section, .conversation-section {
+            margin-top: 2rem;
+        }
+        
+        .result-content, .history-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            max-height: 600px;
+            overflow-y: auto;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid var(--gray-light);
+        }
+        
+        .history-message {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .history-message.user { 
+            background: #eff6ff; 
+            border-left: 4px solid var(--primary);
+        }
+        
+        .history-message.assistant { 
+            background: #ecfdf5; 
+            border-left: 4px solid var(--secondary);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        th { 
+            background: #f8fafc; 
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        tr:hover {
+            background: #f8fafc;
+        }
+        
+        .error-content { 
+            color: #b91c1c; 
+            background: #fee2e2; 
+            padding: 1rem; 
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+            margin: 1.5rem 0;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid var(--gray-light);
+        }
+        
+        .result-item {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .result-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .processing-time {
+            font-size: 0.875rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .message-timestamp {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+        
+        .sql-query {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        
+        .sql-keyword {
+            color: #7dd3fc;
+        }
+        
+        .sql-string {
+            color: #86efac;
+        }
+        
+        .sql-number {
+            color: #fca5a5;
+        }
+        
+        .sql-comment {
+            color: #64748b;
+        }
+
+        .explanation-box {
+            background: #f0f9f0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 5px solid #4CAF50;
+            margin: 1.5rem 0;
+        }
+
+        .explanation-box h3 {
+            color: #2e7d32;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .summary-box h3 {
+            color: #e65100;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .sql-query-box {
+            background: #f1f8ff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 5px solid #17a2b8;
+            margin: 1.5rem 0;
+        }
+
+        .sql-query-box h3 {
+            color: #0277bd;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray);
+            font-size: 1.1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .section-order {
+            counter-reset: section-counter;
+        }
+
+        .ordered-section {
+            counter-increment: section-counter;
+            position: relative;
+        }
+
+        .ordered-section h3::before {
+            content: counter(section-counter) ". ";
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+                margin: 1rem;
+                border-radius: 8px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .result-content, .history-content {
+                max-height: 400px;
+            }
+        }
+
+        .toast-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .toast-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast-info {
+            background: var(--primary);
+        }
+        
+        .toast-success {
+            background: var(--secondary);
+        }
+        
+        .toast-error {
+            background: var(--danger);
+        }
+        
+        .toast-warning {
+            background: var(--warning);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 Medical Practice SQL Assistant</h1>
+        <div id="connectionStatus" class="connection-status status-connecting">
+            Connecting to server...
+        </div>
+        
+        <div>
+            <label for="userIdInput" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">User ID</label>
+            <input type="text" id="userIdInput" placeholder="Enter your user ID (e.g., john_doe@example.com)">
+        </div>
+        
+        <div>
+            <label for="queryInput" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Your Query</label>
+            <textarea id="queryInput" placeholder="Example queries:
+- Show surgeons with highest revenue last quarter
+- Compare procedure costs by surgery center
+- Visualize patient demographics
+- What's our inventory status for orthopedic supplies?"></textarea>
+        </div>
+        
+        <div class="button-group">
+            <button id="submitBtn" class="btn-primary" onclick="sendQuery()">
+                <span id="submitIcon">💬</span>
+                <span id="submitText">Send Query</span>
+            </button>
+            <button id="historyBtn" class="btn-secondary" onclick="fetchChatHistory()">
+                <span>📜</span>
+                <span>View History</span>
+            </button>
+            <button id="clearSessionBtn" class="btn-danger" onclick="clearSession()">
+                <span>🔄</span>
+                <span>Clear Session</span>
+            </button>
+        </div>
+        
+        <div class="conversation-section" style="margin: 1.5rem 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 style="margin: 0; color: var(--dark); font-size: 1.1rem;">Conversations</h3>
+                <button id="newConversationBtn" class="btn-primary" onclick="createNewConversation()" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                    <span>💬</span>
+                    <span>New Chat</span>
+                </button>
+            </div>
+            <div id="conversationsDropdown" style="display: none;">
+                <select id="conversationSelect" onchange="selectConversation()" style="width: 100%; padding: 0.5rem; border: 1px solid var(--gray-light); border-radius: 8px; font-size: 0.9rem;">
+                    <option value="">Select a conversation...</option>
+                </select>
+                <div style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--gray);">
+                    <span id="conversationInfo">No conversation selected</span>
+                </div>
+            </div>
+        </div>
+        
+        <div id="resultSection" class="result-section">
+            <h2>Query Results</h2>
+            <div id="processingTime" class="processing-time">
+                <span>⏱️</span>
+                <span id="processingTimeText"></span>
+            </div>
+            <div id="resultContent" class="result-content section-order"></div>
+        </div>
+        
+        <div id="historySection" class="history-section">
+            <h2>Chat History</h2>
+            <div id="historyContent" class="history-content"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/socket.io-client@4.7.5/dist/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+    <script>
+        const serverUrl = window.location.protocol + '//' + window.location.host;
+        let socket;
+        let isProcessing = false;
+        window.activeCharts = [];
+        let currentConversationId = null;
+        let conversationsList = [];
+
+        // DOM Elements
+        const statusElement = document.getElementById('connectionStatus');
+        const userIdInput = document.getElementById('userIdInput');
+        const queryInput = document.getElementById('queryInput');
+        const submitBtn = document.getElementById('submitBtn');
+        const historyBtn = document.getElementById('historyBtn');
+        const clearSessionBtn = document.getElementById('clearSessionBtn');
+        const resultSection = document.getElementById('resultSection');
+        const resultContent = document.getElementById('resultContent');
+        const processingTimeText = document.getElementById('processingTimeText');
+        const submitIcon = document.getElementById('submitIcon');
+        const submitText = document.getElementById('submitText');
+        const historySection = document.getElementById('historySection');
+        const historyContent = document.getElementById('historyContent');
+
+        function initializeSocket() {
+            console.log('Initializing Socket.IO connection to:', serverUrl);
+            socket = io(serverUrl, {
+                path: '/socket.io/',
+                transports: ['websocket', 'polling'],
+                timeout: 10000,
+                reconnection: true,
+                reconnectionDelay: 1000,
+                reconnectionAttempts: 5,
+                forceNew: true,
+                upgrade: true,
+                withCredentials: false
+            });
+
+            socket.on('connect', () => {
+                statusElement.className = 'connection-status status-connected';
+                statusElement.textContent = '✅ Connected to server';
+                console.log('WebSocket connected successfully');
+            });
+
+            socket.on('disconnect', (reason) => {
+                statusElement.className = 'connection-status status-disconnected';
+                statusElement.textContent = `❌ Disconnected: ${reason}`;
+                console.log('WebSocket disconnected:', reason);
+            });
+
+            socket.on('connect_error', (error) => {
+                statusElement.className = 'connection-status status-disconnected';
+                statusElement.textContent = `❌ Connection failed: ${error.message}`;
+                console.error('WebSocket connection error:', error);
+                setTimeout(() => {
+                    if (socket) {
+                        console.log('Attempting to reconnect...');
+                        socket.connect();
+                    }
+                }, 5000);
+            });
+
+            socket.on('connection_success', (data) => {
+                console.log('Server message:', data);
+            });
+
+            socket.on('query_result', (data) => {
+                console.log('Received query response:', data);
+                handleQueryResponse(data, 'websocket');
+                if (data.conversation_id) {
+                    currentConversationId = data.conversation_id;
+                    updateConversationInfo();
+                }
+                if (data.success) {
+                    fetchChatHistory();
+                    loadConversationsList();
+                }
+                setProcessingState(false);
+            });
+
+            socket.on('query_error', (data) => {
+                console.error('Query error:', data);
+                handleQueryResponse({
+                    success: false,
+                    error: data.error,
+                    data: [{ type: 'text', title: 'Error', content: { html: `<p>Error: ${data.error}</p>` } }]
+                }, 'websocket');
+                setProcessingState(false);
+            });
+
+            socket.on('chat_history_result', (data) => {
+                console.log('Received chat history:', data);
+                handleChatHistory(data);
+                setProcessingState(false);
+            });
+
+            socket.on('chat_history_error', (data) => {
+                console.error('Chat history error:', data);
+                historyContent.innerHTML = `<div class="error-content">Error: ${data.error}</div>`;
+                historySection.style.display = 'block';
+                setProcessingState(false);
+            });
+
+            socket.on('clear_session_result', (data) => {
+                console.log('Session cleared:', data);
+                historyContent.innerHTML = '<p>No chat history available.</p>';
+                historySection.style.display = 'block';
+                currentConversationId = null;
+                conversationsList = [];
+                updateConversationsDropdown();
+                updateConversationInfo();
+                showToast(data.message, 'success');
+                setProcessingState(false);
+            });
+
+            socket.on('clear_session_error', (data) => {
+                console.error('Clear session error:', data);
+                historyContent.innerHTML = `<div class="error-content">Error: ${data.error}</div>`;
+                historySection.style.display = 'block';
+                showToast(data.error, 'error');
+                setProcessingState(false);
+            });
+        }
+
+        function setProcessingState(processing) {
+            isProcessing = processing;
+            submitBtn.disabled = processing;
+            historyBtn.disabled = processing;
+            clearSessionBtn.disabled = processing;
+            submitIcon.textContent = processing ? '⏳' : '💬';
+            submitText.textContent = processing ? ' Processing...' : ' Send Query';
+        }
+
+        function sendQuery() {
+            const query = queryInput.value.trim();
+            const userId = userIdInput.value.trim() || 'anonymous';
+            
+            if (!query) {
+                showToast('Please enter a query', 'error');
+                return;
+            }
+            
+            if (!socket || !socket.connected) {
+                showToast('WebSocket not connected. Please try again.', 'error');
+                return;
+            }
+            
+            if (isProcessing) return;
+            
+            console.log('Sending WebSocket query:', query, 'User ID:', userId, 'Conversation ID:', currentConversationId);
+            socket.emit('query', { 
+                query, 
+                user_id: userId,
+                conversation_id: currentConversationId // This will be null for first query, then set by backend
+            });
+            setProcessingState(true);
+            statusElement.textContent = '🔄 Processing query...';
+            showResultSection();
+        }
+
+        async function createNewConversation() {
+            const userId = userIdInput.value.trim() || 'anonymous';
+            
+            try {
+                const response = await axios.post(`${serverUrl}/agent/api/new-conversation`, {
+                    user_id: userId
+                });
+                
+                if (response.data.success && response.data.conversation_id) {
+                    currentConversationId = response.data.conversation_id;
+                    showToast('New conversation created!', 'success');
+                    clearChatUI();
+                    updateConversationInfo();
+                    await loadConversationsList();
+                    
+                    // Update dropdown to show the new conversation as selected
+                    const select = document.getElementById('conversationSelect');
+                    select.value = currentConversationId;
+                } else {
+                    throw new Error('Invalid response from server');
+                }
+            } catch (error) {
+                console.error('Error creating new conversation:', error);
+                showToast('Failed to create new conversation', 'error');
+            }
+        }
+
+        async function loadConversationsList() {
+            const userId = userIdInput.value.trim() || 'anonymous';
+            
+            try {
+                const response = await axios.get(`${serverUrl}/agent/api/conversations/${userId}`);
+                
+                if (response.data.success) {
+                    conversationsList = response.data.conversations || [];
+                    updateConversationsDropdown();
+                    if (conversationsList.length > 0) {
+                        document.getElementById('conversationsDropdown').style.display = 'block';
+                    } else {
+                        document.getElementById('conversationsDropdown').style.display = 'none';
+                    }
+                } else {
+                    throw new Error('Invalid response from server');
+                }
+            } catch (error) {
+                console.error('Error loading conversations:', error);
+                showToast('Failed to load conversations', 'error');
+            }
+        }
+
+        function updateConversationsDropdown() {
+            const select = document.getElementById('conversationSelect');
+            select.innerHTML = '<option value="">Select a conversation...</option>';
+            
+            conversationsList.forEach(conv => {
+                const option = document.createElement('option');
+                option.value = conv.conversation_id;
+                option.textContent = `${conv.message_count} messages - ${new Date(conv.last_message_time).toLocaleDateString()} - ${conv.preview.slice(0, 50)}...`;
+                if (conv.conversation_id === currentConversationId) {
+                    option.selected = true;
+                }
+                select.appendChild(option);
+            });
+        }
+
+        function updateConversationInfo() {
+            const convInfo = document.getElementById('conversationInfo');
+            if (currentConversationId) {
+                const conv = conversationsList.find(c => c.conversation_id === currentConversationId);
+                if (conv) {
+                    convInfo.textContent = `Current: ${conv.message_count} messages, Last: ${new Date(conv.last_message_time).toLocaleDateString()}`;
+                } else {
+                    convInfo.textContent = `Current: Active conversation (${currentConversationId.slice(0, 8)}...)`;
+                }
+            } else {
+                convInfo.textContent = 'No conversation selected';
+            }
+        }
+
+        async function selectConversation() {
+            const select = document.getElementById('conversationSelect');
+            const selectedConversationId = select.value;
+            
+            if (selectedConversationId && selectedConversationId !== currentConversationId) {
+                await switchToConversation(selectedConversationId);
+            } else if (!selectedConversationId) {
+                currentConversationId = null;
+                clearChatUI();
+                updateConversationInfo();
+            }
+        }
+
+        async function switchToConversation(conversationId) {
+            const userId = userIdInput.value.trim() || 'anonymous';
+            
+            try {
+                const response = await axios.post(`${serverUrl}/agent/api/switch-conversation`, {
+                    user_id: userId,
+                    conversation_id: conversationId
+                });
+                
+                if (response.data.success) {
+                    currentConversationId = conversationId;
+                    await loadConversationMessages();
+                    updateConversationInfo();
+                    showToast('Switched to conversation successfully!', 'success');
+                } else {
+                    throw new Error('Failed to switch conversation');
+                }
+            } catch (error) {
+                console.error('Error switching conversation:', error);
+                showToast('Failed to switch conversation', 'error');
+            }
+        }
+
+        async function loadConversationMessages() {
+            if (!currentConversationId) return;
+            
+            try {
+                const response = await axios.get(`${serverUrl}/agent/api/conversation/${currentConversationId}/messages`);
+                
+                if (response.data.success) {
+                    handleChatHistory({
+                        user_id: userIdInput.value.trim() || 'anonymous',
+                        chat_history: response.data.messages || [],
+                        chart_count: response.data.chart_count || 0
+                    });
+                } else {
+                    throw new Error('Invalid response from server');
+                }
+            } catch (error) {
+                console.error('Error loading conversation messages:', error);
+                showToast('Failed to load conversation messages', 'error');
+                historyContent.innerHTML = '<p>No messages available.</p>';
+                historySection.style.display = 'block';
+            }
+        }
+
+        function clearChatUI() {
+            resultContent.innerHTML = '';
+            historyContent.innerHTML = '<p>No messages available.</p>';
+            resultSection.style.display = 'none';
+            historySection.style.display = 'none';
+            queryInput.value = '';
+            destroyAllCharts();
+        }
+
+        function fetchChatHistory() {
+            const userId = userIdInput.value.trim() || 'anonymous';
+            
+            if (!userId) {
+                showToast('Please enter a user ID', 'error');
+                return;
+            }
+            
+            if (!socket || !socket.connected) {
+                showToast('WebSocket not connected. Cannot fetch chat history.', 'error');
+                return;
+            }
+            
+            if (isProcessing) return;
+            
+            setProcessingState(true);
+            console.log('Fetching chat history for user:', userId);
+            
+            if (currentConversationId) {
+                loadConversationMessages();
+            } else {
+                socket.emit('get_chat_history', { user_id: userId });
+            }
+            
+            statusElement.textContent = '🔄 Fetching chat history...';
+            historySection.style.display = 'block';
+            resultSection.style.display = 'none';
+        }
+
+        function clearSession() {
+            const userId = userIdInput.value.trim() || 'anonymous';
+            
+            if (!userId) {
+                showToast('Please enter a user ID', 'error');
+                return;
+            }
+            
+            if (!socket || !socket.connected) {
+                showToast('WebSocket not connected. Cannot clear session.', 'error');
+                return;
+            }
+            
+            if (isProcessing) return;
+            
+            setProcessingState(true);
+            console.log('Clearing session for user:', userId);
+            socket.emit('clear_session', { user_id: userId });
+            statusElement.textContent = '🔄 Clearing session...';
+        }
+
+        function handleQueryResponse(data, method) {
+            showResultSection();
+            resultContent.innerHTML = '';
+            
+            if (data.conversation_id) {
+                currentConversationId = data.conversation_id;
+                updateConversationInfo();
+                loadConversationsList();
+            }
+            
+            destroyAllCharts();
+
+            if (data.success) {
+                processingTimeText.textContent = `Processed via ${method.toUpperCase()} in ${data.execution_time?.toFixed(2) || 'N/A'} seconds`;
+                
+                if (data.data && data.data.length > 0) {
+                    const resultsContainer = document.createElement('div');
+                    resultsContainer.className = 'results-first-section';
+                    
+                    const explanationContainer = document.createElement('div');
+                    explanationContainer.className = 'explanation-box ordered-section';
+                    explanationContainer.innerHTML = '<h3>Analysis Steps</h3>';
+                    
+                    const sqlContainer = document.createElement('div');
+                    sqlContainer.className = 'sql-query-box ordered-section';
+                    sqlContainer.innerHTML = '<h3>SQL Code</h3>';
+                    
+                    const summaryContainer = document.createElement('div');
+                    summaryContainer.className = 'summary-box ordered-section';
+                    summaryContainer.innerHTML = '<h3>Summary</h3>';
+
+                    let hasResults = false;
+                    let hasCharts = false;
+                    let hasTables = false;
+
+                    data.data.forEach((item) => {
+                        if (item.type === 'table') {
+                            hasResults = true;
+                            hasTables = true;
+                            
+                            const itemDiv = document.createElement('div');
+                            itemDiv.className = 'result-item';
+                            
+                            if (item.title) {
+                                const titleElement = document.createElement('div');
+                                titleElement.className = 'result-title';
+                                titleElement.innerHTML = '📋 ' + item.title;
+                                itemDiv.appendChild(titleElement);
+                            }
+                            
+                            const table = document.createElement('table');
+                            const headerRow = document.createElement('tr');
+                            
+                            item.content.headers.forEach(header => {
+                                const th = document.createElement('th');
+                                th.textContent = header;
+                                headerRow.appendChild(th);
+                            });
+                            
+                            const thead = document.createElement('thead');
+                            thead.appendChild(headerRow);
+                            table.appendChild(thead);
+                            
+                            const tbody = document.createElement('tbody');
+                            item.content.rows.forEach(row => {
+                                const tr = document.createElement('tr');
+                                row.forEach(cell => {
+                                    const td = document.createElement('td');
+                                    td.textContent = cell;
+                                    tr.appendChild(td);
+                                });
+                                tbody.appendChild(tr);
+                            });
+                            
+                            table.appendChild(tbody);
+                            itemDiv.appendChild(table);
+                            resultsContainer.appendChild(itemDiv);
+                        } 
+                        else if (item.type === 'chart') {
+                            hasResults = true;
+                            hasCharts = true;
+                            
+                            const itemDiv = document.createElement('div');
+                            itemDiv.className = 'result-item';
+                            
+                            if (item.title) {
+                                const titleElement = document.createElement('div');
+                                titleElement.className = 'result-title';
+                                titleElement.innerHTML = '📊 ' + item.title;
+                                itemDiv.appendChild(titleElement);
+                            }
+                            
+                            const chartContainer = document.createElement('div');
+                            chartContainer.className = 'chart-container';
+                            
+                            const canvas = document.createElement('canvas');
+                            chartContainer.appendChild(canvas);
+                            itemDiv.appendChild(chartContainer);
+                            
+                            try {
+                                const chartConfig = {
+                                    type: item.content.chart_type || 'bar',
+                                    data: item.content.data || {
+                                        labels: [],
+                                        datasets: []
+                                    },
+                                    options: item.content.options || {
+                                        responsive: true,
+                                        maintainAspectRatio: false,
+                                        plugins: {
+                                            legend: {
+                                                position: 'top',
+                                            },
+                                            title: {
+                                                display: true,
+                                                text: item.title || 'Chart'
+                                            }
+                                        }
+                                    }
+                                };
+                                
+                                const ctx = canvas.getContext('2d');
+                                const chart = new Chart(ctx, chartConfig);
+                                window.activeCharts.push(chart);
+                            } catch (error) {
+                                console.error('Error creating chart:', error);
+                                const errorMsg = document.createElement('div');
+                                errorMsg.className = 'error-content';
+                                errorMsg.textContent = 'Failed to render chart: ' + error.message;
+                                itemDiv.appendChild(errorMsg);
+                            }
+                            
+                            resultsContainer.insertBefore(itemDiv, resultsContainer.firstChild);
+                        } 
+                        else if (item.type === 'text') {
+                            if (item.title === 'Analysis Steps' || item.title === 'Explanation Steps') {
+                                const contentDiv = document.createElement('div');
+                                contentDiv.innerHTML = item.content.html;
+                                explanationContainer.appendChild(contentDiv);
+                            } 
+                            else if (item.title === 'SQL Query' || item.title === 'SQL Code') {
+                                const contentDiv = document.createElement('div');
+                                contentDiv.innerHTML = item.content.html;
+                                sqlContainer.appendChild(contentDiv);
+                            }
+                            else if (item.title === '') {
+                                const contentDiv = document.createElement('div');
+                                contentDiv.innerHTML = item.content.html;
+                                summaryContainer.appendChild(contentDiv);
+                            }
+                            else {
+                                const itemDiv = document.createElement('div');
+                                itemDiv.className = 'result-item';
+                                itemDiv.innerHTML = item.content.html;
+                                resultsContainer.appendChild(itemDiv);
+                            }
+                        }
+                    });
+
+                    if (hasResults) {
+                        resultContent.appendChild(resultsContainer);
+                    } else {
+                        const noResultsDiv = document.createElement('div');
+                        noResultsDiv.className = 'no-results';
+                        noResultsDiv.innerHTML = '📭 No Results<br><small>No data found for your query</small>';
+                        resultContent.appendChild(noResultsDiv);
+                    }
+                    
+                    if (explanationContainer.children.length > 1) {
+                        resultContent.appendChild(explanationContainer);
+                    }
+                    
+                    if (sqlContainer.children.length > 1) {
+                        resultContent.appendChild(sqlContainer);
+                    }
+                    
+                    if (summaryContainer.children.length > 1) {
+                        resultContent.appendChild(summaryContainer);
+                    }
+
+                } else {
+                    const noResultsDiv = document.createElement('div');
+                    noResultsDiv.className = 'no-results';
+                    noResultsDiv.innerHTML = '📭 No Results<br><small>No data returned from your query</small>';
+                    resultContent.appendChild(noResultsDiv);
+                }
+            } else {
+                resultContent.innerHTML = `
+                    <div class="error-content">
+                        <strong>Error:</strong> ${data.error || 'An unknown error occurred'}
+                        ${data.data?.[0]?.content?.html ? `<div style="margin-top: 1rem;">${data.data[0].content.html}</div>` : ''}
+                    </div>
+                `;
+                processingTimeText.textContent = `Failed via ${method.toUpperCase()}`;
+            }
+            
+            statusElement.textContent = socket?.connected ? '✅ Connected to server' : '❌ Disconnected';
+        }
+
+        function handleChatHistory(data) {
+            historyContent.innerHTML = '';
+            
+            if (data.chat_history && data.chat_history.length > 0) {
+                data.chat_history.forEach(message => {
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = `history-message ${message.role}`;
+                    
+                    const roleIcon = message.role === 'user' ? '👤' : '🤖';
+                    const roleText = message.role === 'user' ? 'You' : 'Assistant';
+                    
+                    let content = message.content;
+                    
+                    if (message.sql_query) {
+                        content += `<div class="sql-query">${highlightSQL(message.sql_query)}</div>`;
+                    }
+                    
+                    messageDiv.innerHTML = `
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <span style="font-size: 1.25rem;">${roleIcon}</span>
+                            <strong>${roleText}</strong>
+                        </div>
+                        <div>${content}</div>
+                        ${message.timestamp ? `
+                            <div class="message-timestamp">
+                                ${new Date(message.timestamp).toLocaleString()}
+                                ${message.result_count ? ` • ${message.result_count} results` : ''}
+                                ${message.execution_time ? ` • ${message.execution_time.toFixed(2)}s` : ''}
+                            </div>
+                        ` : ''}
+                    `;
+                    
+                    historyContent.appendChild(messageDiv);
+                });
+            } else {
+                historyContent.innerHTML = '<p>No chat history available.</p>';
+            }
+            
+            historySection.style.display = 'block';
+            resultSection.style.display = 'none';
+            statusElement.textContent = socket?.connected ? '✅ Connected to server' : '❌ Disconnected';
+        }
+
+        function highlightSQL(sql) {
+            if (!sql) return '';
+            
+            const keywords = [
+                'SELECT', 'FROM', 'WHERE', 'JOIN', 'LEFT', 'RIGHT', 'INNER', 'OUTER',
+                'GROUP BY', 'ORDER BY', 'HAVING', 'LIMIT', 'OFFSET', 'AS', 'ON',
+                'AND', 'OR', 'NOT', 'IN', 'BETWEEN', 'IS NULL', 'IS NOT NULL',
+                'COUNT', 'SUM', 'AVG', 'MIN', 'MAX', 'DISTINCT', 'CASE', 'WHEN',
+                'THEN', 'ELSE', 'END'
+            ];
+            
+            let highlighted = sql;
+            
+            keywords.forEach(keyword => {
+                const regex = new RegExp(`\\b${keyword}\\b`, 'gi');
+                highlighted = highlighted.replace(regex, `<span class="sql-keyword">${keyword}</span>`);
+            });
+            
+            highlighted = highlighted.replace(/'[^']*'/g, '<span class="sql-string">$&</span>');
+            highlighted = highlighted.replace(/\b\d+\b/g, '<span class="sql-number">$&</span>');
+            highlighted = highlighted.replace(/--.*$/gm, '<span class="sql-comment">$&</span>');
+            
+            return highlighted;
+        }
+
+        function destroyAllCharts() {
+            if (window.activeCharts && window.activeCharts.length > 0) {
+                window.activeCharts.forEach(chart => {
+                    try {
+                        chart.destroy();
+                    } catch (e) {
+                        console.error('Error destroying chart:', e);
+                    }
+                });
+                window.activeCharts = [];
+            }
+        }
+
+        function showResultSection() {
+            resultSection.style.display = 'block';
+            historySection.style.display = 'none';
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast-notification toast-${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 10);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+
+        window.addEventListener('resize', () => {
+            if (window.activeCharts && window.activeCharts.length > 0) {
+                window.activeCharts.forEach(chart => {
+                    try {
+                        chart.resize();
+                    } catch (e) {
+                        console.error('Error resizing chart:', e);
+                    }
+                });
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Frontend loaded');
+            initializeSocket();
+            
+            setTimeout(async () => {
+                const userId = userIdInput.value.trim();
+                if (userId) {
+                    await loadConversationsList();
+                    // If user has conversations, don't auto-create one
+                    // Let them select or create new one explicitly
+                }
+            }, 1000);
+            
+            userIdInput.addEventListener('change', async () => {
+                currentConversationId = null;
+                updateConversationInfo();
+                await loadConversationsList();
+            });
+            
+            queryInput.addEventListener('click', () => {
+                if (!queryInput.value.trim()) {
+                    queryInput.value = 'tell me the name of surgeons ';
+                }
+            });
+            
+            queryInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendQuery();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,3475 @@
+{
+  "timestamp": "2025-09-01T14:19:43.338568",
+  "schema": {
+    "big_sky_admission_billing_schedule": {
+      "columns": [
+        {
+          "name": "patient_id",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "dos",
+          "type": "date",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "appointment_time",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "patient_name",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "physician",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "procedure",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "auth_dos",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "primary_payer",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "verification_status",
+          "type": "boolean",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "appointment_status",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "amount_due",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "balance_due",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "is_total",
+          "type": "boolean",
+          "nullable": false,
+          "default_value": "false",
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 14
+    },
+    "big_sky_anesthesia_statistics": {
+      "columns": [
+        {
+          "name": "anesthesia_type",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "number_of_cases_performed",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "number_of_complications",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "total_anesthesia_time_minutes",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "is_total",
+          "type": "boolean",
+          "nullable": false,
+          "default_value": "false",
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 10
+    },
+    "big_sky_contractual_revenue_variance": {
+      "columns": [
+        {
+          "name": "account_number",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "visit_number",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "dos",
+          "type": "date",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "age",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "payer_id",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "contract_id",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "billed_amount",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "contract_estimated",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "contract_actual",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "contract_variance",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "adjustment",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "revenue_estimated",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "revenue_actual",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "revenue_variance",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "balance",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "from": "payer_id",
+          "to_table": "big_sky_payer_list",
+          "to_column": "payer_id"
+        }
+      ],
+      "row_count": 131
+    },
+    "big_sky_cpt_codes": {
+      "columns": [
+        {
+          "name": "cpt_code",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "specialty",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "medicare_center_fee",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": "0.00",
+          "primary_key": false
+        },
+        {
+          "name": "medicare_effective_date",
+          "type": "date",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "medicare_fee",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": "0.00",
+          "primary_key": false
+        },
+        {
+          "name": "revenue_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt_category",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 50
+    },
+    "big_sky_employee_credentials": {
+      "columns": [
+        {
+          "name": "employee_id",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "credential_type",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "expiration_date",
+          "type": "date",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "employee_name",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "credential_description",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "license_number",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "credential_status",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "review_date",
+          "type": "date",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "is_total",
+          "type": "boolean",
+          "nullable": false,
+          "default_value": "false",
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 30
+    },
+    "big_sky_employees_list": {
+      "columns": [
+        {
+          "name": "employee_id",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "last_name",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "first_name",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "middle_initial",
+          "type": "character",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "birth_date",
+          "type": "date",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "hire_date",
+          "type": "date",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "status",
+          "type": "character",
+          "nullable": false,
+          "default_value": "'A'::bpchar",
+          "primary_key": false
+        },
+        {
+          "name": "department",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "employee_type",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "main_phone",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "default_value": "CURRENT_TIMESTAMP",
+          "primary_key": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "default_value": "CURRENT_TIMESTAMP",
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 50
+    },
+    "big_sky_financial_class_summary": {
+      "columns": [
+        {
+          "name": "financial_class",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "total_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "total_billed",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "balance_due",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "primary_payments",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "primary_payments_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "secondary_payments",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "secondary_payments_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "self_pay_payments",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "self_pay_payments_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "contract_writeoffs",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "contract_writeoffs_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "bad_debt_writeoffs",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "bad_debt_writeoffs_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "other_adjustments",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "other_adjustments_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "percent_primary_pay_billed",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "percent_total_payments_billed",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "percent_total_billed_charges",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "avg_payment_days_primary",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "avg_billing_days_primary",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "avg_claim_gen_days_primary",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "avg_billed_per_case",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "avg_payment_per_case",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "avg_payment_per_case_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 10
+    },
+    "big_sky_item_information": {
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "item_description",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "mfg_cat_no",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "mfg_abbr",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "hcpcs_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "rev_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "dept_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "order_uom",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cost_uom",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "stock_level",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "qty_num_den",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cost_price",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "markup_price",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "current_price",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 119
+    },
+    "big_sky_payer_list": {
+      "columns": [
+        {
+          "name": "payer_id",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "payer_name",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "financial_class",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "payer_type",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "claim_format",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "send_ecs",
+          "type": "character",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "status",
+          "type": "character",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 228
+    },
+    "big_sky_payment_trending": {
+      "columns": [
+        {
+          "name": "payer_id",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "claim_number",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "sequence_number",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "patient_name",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "gross_billing",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "expected_revenue",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "payment_0_30_days",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": "0.00",
+          "primary_key": false
+        },
+        {
+          "name": "payment_0_30_days_pct",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": "0.00",
+          "primary_key": false
+        },
+        {
+          "name": "payment_31_60_days",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": "0.00",
+          "primary_key": false
+        },
+        {
+          "name": "payment_31_60_days_pct",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": "0.00",
+          "primary_key": false
+        },
+        {
+          "name": "payment_61_90_days",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": "0.00",
+          "primary_key": false
+        },
+        {
+          "name": "payment_61_90_days_pct",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": "0.00",
+          "primary_key": false
+        },
+        {
+          "name": "payment_91_120_days",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": "0.00",
+          "primary_key": false
+        },
+        {
+          "name": "payment_91_120_days_pct",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": "0.00",
+          "primary_key": false
+        },
+        {
+          "name": "payment_121_plus_days",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": "0.00",
+          "primary_key": false
+        },
+        {
+          "name": "payment_121_plus_days_pct",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": "0.00",
+          "primary_key": false
+        },
+        {
+          "name": "total_payments_received",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "from": "payer_id",
+          "to_table": "big_sky_payer_list",
+          "to_column": "payer_id"
+        }
+      ],
+      "row_count": 35
+    },
+    "big_sky_physician_case_billings": {
+      "columns": [
+        {
+          "name": "specialty",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "physician_name",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "jan_25_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "jan_25_billings",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "feb_25_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "feb_25_billings",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "mar_25_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "mar_25_billings",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "apr_25_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "apr_25_billings",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "may_25_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "may_25_billings",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "jun_25_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "jun_25_billings",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "jul_25_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "jul_25_billings",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "aug_25_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "aug_25_billings",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "sep_25_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "sep_25_billings",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "oct_25_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "oct_25_billings",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "nov_25_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "nov_25_billings",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "dec_25_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "dec_25_billings",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "total_cases",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "total_billings",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 22
+    },
+    "big_sky_preference_card_list": {
+      "columns": [
+        {
+          "name": "phys_id",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "active",
+          "type": "character",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "pref_card_description",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "procedure_description",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cost",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 438
+    },
+    "big_sky_procedure_data_with_turnover": {
+      "columns": [
+        {
+          "name": "patient_id",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "visit_number",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "or_room",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "date_of_service",
+          "type": "date",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "scheduled_start_time",
+          "type": "time without time zone",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "anesthesia_start_time",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "anesthesia_end_time",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "surgery_start_time",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "surgery_end_time",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "or_start_time",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "or_end_time",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "or_turnover_minutes",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "procedure_description",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "proc_specialty",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "surgeon_id",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "surgeon_name",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "surgeon_specialty",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "anesthesia_type",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "anesthesiologist_id",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "anesthesiologist_name",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "preop_diagnosis",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 307
+    },
+    "big_sky_procedure_profit_cost": {
+      "columns": [
+        {
+          "name": "procedure_name",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "surgeon_name",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "surgeon_id",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "case_count",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "gross_billing",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "expected_revenue",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "actual_payment",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "direct_cost",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "indirect_cost",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "total_cost",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "net_profit",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "profit_margin_expected",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "profit_margin_actual",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 23
+    },
+    "big_sky_procedure_summary": {
+      "columns": [
+        {
+          "name": "date_of_surgery",
+          "type": "date",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "pt_id_visit",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "acct",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "is_primary",
+          "type": "character",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "billed_cpt",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "procedure",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "physician",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "primary_payer",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "srgy_min",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_cost",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "center_supply_cost",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "billed_amount",
+          "type": "numeric",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 177
+    },
+    "big_sky_procedures": {
+      "columns": [
+        {
+          "name": "procedure",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "primary_cpt",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "specialty",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "nullable": true,
+          "default_value": "0",
+          "primary_key": false
+        },
+        {
+          "name": "require_laser",
+          "type": "character",
+          "nullable": true,
+          "default_value": "'N'::bpchar",
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 479
+    },
+    "big_sky_staff_master": {
+      "columns": [
+        {
+          "name": "employee_id",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "employee_name",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "birth_date",
+          "type": "date",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "hire_date",
+          "type": "date",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "status",
+          "type": "character",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "department",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "employee_type",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "main_phone",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 50
+    },
+    "big_sky_staff_utilization": {
+      "columns": [
+        {
+          "name": "date_of_service",
+          "type": "date",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "pt_id_visit",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_name",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "role",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "physician_id",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "scheduled_procedure",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "performed_procedure",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "scheduled_duration",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "or_duration",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "time_on_patient",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 222
+    },
+    "big_sky_surgeon_master": {
+      "columns": [
+        {
+          "name": "physician_id",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "physician_name",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "birth_date",
+          "type": "date",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "status",
+          "type": "character",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "specialty",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "npi",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "state_license",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 56
+    },
+    "big_sky_surgery_time_log": {
+      "columns": [
+        {
+          "name": "pt_id_visit",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "dos",
+          "type": "date",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "sched_time",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "pt_arr",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "phys_id",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "phys_arr",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "primary_procedure",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "is_23_hr_stay",
+          "type": "boolean",
+          "nullable": true,
+          "default_value": "false",
+          "primary_key": false
+        },
+        {
+          "name": "pacu_temp",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "registr_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "registr_min",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "preop_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "preop_min",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "anes_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "anes_min",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "or_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "or_min",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "surgery_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "surgery_min",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "pacu_phase1_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "pacu_phase1_min",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "postop_phase2_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "postop_phase2_min",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "extended_stay_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "extended_stay_min",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "antibiotic",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "antibiotic_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "antibiotic_min",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 19
+    },
+    "big_sky_surgical_clinical_data": {
+      "columns": [
+        {
+          "name": "dos",
+          "type": "date",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "pt_id_visit",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "patient_name",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "room_number",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "performing_physician",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "performing_physician_id",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "primary_procedure",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "specialty",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "patient_arrival",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "physician_arrival",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "appointment_time",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "appointment_duration",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "asa_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "primary_anesthesia_type",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "secondary_anesthesia_type",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "anesthesia_type_category",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "preop_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "preop_stop",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "or_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "or_stop",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "anesthesia_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "anesthesia_stop",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "surgery_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "surgery_stop",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "pacu_phase1_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "pacu_phase1_stop",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "postop_phase2_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "postop_phase2_stop",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "extended_stay_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "extended_stay_stop",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "discharge_time",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt1",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt2",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt3",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "anesthesiologist1",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "anesthesiologist_id1",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "anesthesiologist2",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "anesthesiologist_id2",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff1",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_type1",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_time_on_patient1",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff2",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_type2",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_time_on_patient2",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff3",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_type3",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_time_on_patient3",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff4",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_type4",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_time_on_patient4",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff5",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_type5",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_time_on_patient5",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff6",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_type6",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_time_on_patient6",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff7",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_type7",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_time_on_patient7",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff8",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_type8",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_time_on_patient8",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff9",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_type9",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_time_on_patient9",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff10",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_type10",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_time_on_patient10",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "assisting_physician",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "assisting_physician_id",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "twenty_three_hour_stay",
+          "type": "boolean",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "crna_id1",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "crna_name1",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "crna_id2",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "crna_name2",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "antibiotic",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "antibiotic_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "antibiotic_end",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "registration_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "registration_end",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "referring_physician_id",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "referring_physician_name",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "other_physician_id",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "other_physician_name",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "time_out",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "scope",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "trauma",
+          "type": "boolean",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "diabetes",
+          "type": "boolean",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "wound_class",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "spinal_level",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "type_of_approach",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "closure_technique",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "patient_pacu_temperature_f",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "patient_pacu_temperature_c",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "patient_height_in",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "patient_height_cm",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "patient_weight_lbs",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "patient_weight_kg",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 0
+    },
+    "big_sky_visit_billing_data": {
+      "columns": [
+        {
+          "name": "acct_num",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "ptid_vst_num",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": true
+        },
+        {
+          "name": "patient_name",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "account_title",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "dos",
+          "type": "date",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "date_billed",
+          "type": "date",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "date_paid",
+          "type": "date",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "phys_id",
+          "type": "integer",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "phys_name",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "spec1",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "spec2",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt_code1",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "desc1",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt1_modifiers",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt_code2",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "desc2",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt2_modifiers",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt_code3",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "desc3",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt3_modifiers",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt_code4",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "desc4",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt4_modifiers",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt_code5",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "desc5",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt5_modifiers",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt_code6",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "desc6",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt6_modifiers",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt_code7",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "desc7",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt7_modifiers",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt_code8",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "desc8",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt8_modifiers",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt_code9",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "desc9",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt9_modifiers",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt_code10",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "desc10",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt10_modifiers",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "prim_diag_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "pre_op_min",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "or_min",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "srgy_min",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "rr_min",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "room_num",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "anes_type",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "asa",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "prim_fc",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "payer_id",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "payer_name",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "policy_number",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "policy_type",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "subscriber_policy_number",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "group_number",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "supply_cost",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "staff_cost",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "billed_amt",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "contract_fee",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "payments",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cw_off",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "adjustment",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "finance_charge",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "additional_charge",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "refund",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "bad_debt",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "balance_due",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "additional_id_1",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "medical_record_num",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "date_of_birth",
+          "type": "date",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "plan_name",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "plan_number",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "scheduled_procedure_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "scheduled_procedure_description",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "physician_npi",
+          "type": "bigint",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "in_net_copay",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "in_net_deductible",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt1_rev_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt2_rev_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt3_rev_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt4_rev_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt5_rev_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt6_rev_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt7_rev_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt8_rev_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt9_rev_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "cpt10_rev_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "date_scheduled",
+          "type": "date",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "patient_type",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "sex",
+          "type": "character",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "zip_code",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "implant_cost",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "anes_category",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "initial_bill_date",
+          "type": "date",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "self_pay_date",
+          "type": "date",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "visit_category",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "first_statement_date",
+          "type": "date",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "subscriber_employer_id",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "subscriber_employer_name",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "bill_days",
+          "type": "integer",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "authorization_number",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "auth_complete_date",
+          "type": "date",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "patient_arrival",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "or_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "or_end",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "srgy_start",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "srgy_end",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "patient_discharge",
+          "type": "time without time zone",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "follow_up_date",
+          "type": "date",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "patient_follow_up",
+          "type": "character varying",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "status",
+          "type": "character varying",
+          "nullable": false,
+          "default_value": null,
+          "primary_key": false
+        },
+        {
+          "name": "total_supplies",
+          "type": "numeric",
+          "nullable": true,
+          "default_value": null,
+          "primary_key": false
+        }
+      ],
+      "foreign_keys": [],
+      "row_count": 28
+    }
+  },
+  "version": "1.0"
+}
